@@ -6,14 +6,16 @@
 Summary:	High-level, retained-mode toolkit for effective 3D graphics development
 Summary(pl.UTF-8):	Wysokopoziomowy toolkit do efektywnego rozwijania grafiki 3D
 Name:		Coin
-Version:	4.0.2
+Version:	4.0.4
 Release:	1
 License:	BSD
 Group:		X11/Libraries
+#Source0Download: https://github.com/coin3d/coin/releases
 Source0:	https://github.com/coin3d/coin/releases/download/v%{version}/coin-%{version}-src.tar.gz
-# Source0-md5:	1dd89262e2e9e44a046e803515387bdf
+# Source0-md5:	64aaf972ecc8f54e2e9d51892ddd2c8b
 Patch0:		%{name}-link.patch
 URL:		https://github.com/coin3d/coin/wiki
+BuildRequires:	EGL-devel
 BuildRequires:	OpenAL-devel
 BuildRequires:	OpenGL-GLU-devel
 BuildRequires:	OpenGL-devel
@@ -24,7 +26,7 @@ BuildRequires:	cmake >= 3.0
 BuildRequires:	expat-devel >= 1:2.2.6
 BuildRequires:	fontconfig-devel
 BuildRequires:	freetype-devel >= 2
-BuildRequires:	libstdc++-devel
+BuildRequires:	libstdc++-devel >= 6:4.7
 BuildRequires:	pkgconfig
 BuildRequires:	simage-devel
 BuildRequires:	xorg-lib-libX11-devel
@@ -45,6 +47,7 @@ Summary:	Header files for Coin3D library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki Coin3D
 Group:		X11/Development/Libraries
 Requires:	%{name} = %{version}-%{release}
+Requires:	libstdc++-devel >= 6:4.7
 Obsoletes:	openinventor-devel < 2.2
 Obsoletes:	sgi-OpenInventor-devel < 2.2
 
