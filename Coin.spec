@@ -80,7 +80,7 @@ Dokumentacja API biblioteki Coin.
 
 %prep
 %setup -q -n coin
-%patch0 -p1
+%patch -P0 -p1
 
 %build
 # COIN_HAVE_JAVASCRIPT=OFF because it relies on obsolete JS_GetStringBytes function
