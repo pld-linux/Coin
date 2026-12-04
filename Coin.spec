@@ -6,20 +6,18 @@
 Summary:	High-level, retained-mode toolkit for effective 3D graphics development
 Summary(pl.UTF-8):	Wysokopoziomowy toolkit do efektywnego rozwijania grafiki 3D
 Name:		Coin
-Version:	4.0.4
+Version:	4.0.10
 Release:	1
 License:	BSD
 Group:		X11/Libraries
 #Source0Download: https://github.com/coin3d/coin/releases
 Source0:	https://github.com/coin3d/coin/releases/download/v%{version}/coin-%{version}-src.tar.gz
-# Source0-md5:	64aaf972ecc8f54e2e9d51892ddd2c8b
-Patch0:		%{name}-link.patch
+# Source0-md5:	c5a91763c1c0a9daa90d35095ec664b0
 URL:		https://github.com/coin3d/coin/wiki
 BuildRequires:	EGL-devel
 BuildRequires:	OpenAL-devel
 BuildRequires:	OpenGL-GLU-devel
 BuildRequires:	OpenGL-devel
-BuildRequires:	boost-devel
 BuildRequires:	bzip2-devel
 BuildRequires:	cmake >= 3.0
 %{?with_apidocs:BuildRequires:	doxygen}
@@ -47,7 +45,10 @@ Summary:	Header files for Coin3D library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki Coin3D
 Group:		X11/Development/Libraries
 Requires:	%{name} = %{version}-%{release}
+Requires:	OpenGL-GLU-devel
+Requires:	OpenGL-devel
 Requires:	libstdc++-devel >= 6:4.7
+Requires:	simage-devel
 Obsoletes:	openinventor-devel < 2.2
 Obsoletes:	sgi-OpenInventor-devel < 2.2
 
@@ -83,7 +84,6 @@ Dokumentacja API biblioteki Coin.
 
 %prep
 %setup -q -n coin
-%patch -P0 -p1
 
 %build
 # COIN_HAVE_JAVASCRIPT=OFF because it relies on obsolete JS_GetStringBytes function
@@ -100,7 +100,7 @@ Dokumentacja API biblioteki Coin.
 	-DSPIDERMONKEY_RUNTIME_LINKING=OFF \\\
 	-DZLIB_RUNTIME_LINKING=OFF \\\
 	-DUSE_EXTERNAL_EXPAT=ON
-	
+
 install -d builddir
 cd builddir
 %cmake .. \
@@ -143,7 +143,7 @@ cp -p man/man1/coin-config.1 $RPM_BUILD_ROOT%{_mandir}/man1
 # packaged as %doc
 %{__rm} -r $RPM_BUILD_ROOT%{_docdir}/html
 # too generic names, not public API etc.
-%{__rm} $RPM_BUILD_ROOT%{_mandir}/man3/{_*_,[a-z]*}.3
+%{__rm} $RPM_BUILD_ROOT%{_mandir}/man3/[a-z]*.3
 %endif
 
 %clean
@@ -154,8 +154,8 @@ rm -rf $RPM_BUILD_ROOT
 
 %files
 %defattr(644,root,root,755)
-%doc AUTHORS COPYING ChangeLog FAQ FAQ.legal NEWS README.UNIX README.md RELNOTES THANKS
-%attr(755,root,root) %{_libdir}/libCoin.so.*.*.*
+%doc AUTHORS COPYING ChangeLog FAQ FAQ.legal NEWS README.md RELNOTES THANKS
+%{_libdir}/libCoin.so.*.*.*
 %attr(755,root,root) %ghost %{_libdir}/libCoin.so.80
 %{_datadir}/%{name}
 
